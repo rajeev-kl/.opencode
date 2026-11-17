@@ -33,13 +33,12 @@ This is a low-level execution model: a capable tool user for well-scoped, mechan
 
 ## External CLI Agents (via tools)
 
-Three external CLI coding agents are registered as tools by `plugins/cli-agents/` and are callable directly: `cli-antigravity` (`agy`), `cli-codex` (`codex`), and `cli-cursor` (`agent`). Use them when a task needs a different model's judgment, broader world knowledge, or capabilities the local subagent lacks.
+Three external CLI coding agents are registered as tools by `plugins/cli-agents/` and are callable directly: `cli-antigravity` (`agy`), `cli-codex` (`codex`). Use them when a task needs a different model's judgment, broader world knowledge, or capabilities the local subagent lacks.
 
 | Tool | CLI | Best for |
 | ---- | --- | -------- |
 | `cli-antigravity` | `agy` | Broad codebase understanding, research-oriented tasks, code review; Gemini 4 or Antigravity-hosted Claude |
 | `cli-codex` | `codex` | Quick prototyping, code generation, focused edits; GPT-6 / GPT-6.1 family |
-| `cli-cursor` | `agent` | Cursor-exclusive model families: Grok, Composer, Muse, Kimi/GLM open-weight, DeepSeek |
 
 Both accept `prompt` (required) and an optional `model`. Effort is baked into the model ID suffix (`-low` / `-medium` / `-high` / `-xhigh` / `-max`); there is no separate effort argument.
 
@@ -81,32 +80,12 @@ Verified via `codex debug models` (codex-cli 0.163.0) on 2026-11-16 (10 entries)
 
 Runs `codex exec - --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check --ephemeral --color never --cd <dir>`, with `mcp_servers.pitlane.command="pitlane-mcp"` injected as a run-scoped `-c` override so the pitlane graph is available. Reasoning effort is not selectable through this tool; only `prompt` and `model` are accepted.
 
-### `cli-cursor` — valid `model` values
-
-Verified via `agent models` (284 entries) on 2026-11-16. Default is `auto` (router). Prefer `cli-cursor` for families not reachable through `cli-antigravity`:
-
-| Model ID | Model |
-| -------- | ----- |
-| `grok-4.7-low` / `-medium` / `-high` / `-xhigh` (+ `-fast`) | xAI Grok 4.7 flagship |
-| `cursor-grok-4.6-low` / `-medium` / `-high` / `-xhigh` (+ `-fast`) | Cursor-hosted Grok 4.6 |
-| `cursor-grok-4.5-low` / `-medium` / `-high` (+ `-fast`) | Cursor-hosted Grok 4.5 |
-| `composer-2.5` (+ `-fast`) | Cursor's own Composer |
-| `muse-wonder-1.0-minimal` … `-max` | Muse Wonder |
-| `muse-spark-1.3-minimal` … `-max` | Muse Spark 1.3 (1M context) |
-| `kimi-k3-low` / `-high` / `-max`, `kimi-k2.7-code` | Moonshot open-weight |
-| `glm-5.2-high` / `-max` | Zhipu open-weight |
-| `deepseek-v41-flash-1017-none` / `-low` / `-medium` / `-high` / `-max` | DeepSeek V4.1 Flash |
-| `auto` | Auto router (default; resolves per prompt) |
-
-Parameterized models also accept quoted bracket overrides, e.g. `--model 'claude-opus-4-8[context=1m,effort=high,fast=false]'`. Runs `agent -p --output-format text --force --trust --approve-mcps --workspace <dir>` — `--force` / `--trust` / `--approve-mcps` are the non-interactive equivalents of `--dangerously-skip-permissions` (allow edits, trust the workspace, auto-approve MCP so the run never hangs).
-
 ### Refreshing the model lists
 
 | CLI agent | Command |
 | --------- | ------- |
 | Antigravity | `agy models` |
 | Codex | `codex debug models` (raw JSON catalog: `codex debug models \| jq '.models[].slug'`) |
-| Cursor | `agent models` (same as `cursor-agent models`) |
 
 ## Codebase Graph (pitlane MCP)
 
