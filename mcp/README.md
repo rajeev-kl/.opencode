@@ -8,7 +8,6 @@ machine (`~/.local/bin/`), one index cache per project (`~/.pitlane/indexes/`).
 | Client | How the server reaches it |
 | ------ | ------------------------- |
 | opencode | `mcp.servers.pitlane` in `opencode.json` — `command: ["pitlane-mcp"]`, resolved via PATH (Manager + `qwen`) |
-| codex (`cli-codex`) | run-scoped override in `plugins/cli-agents/`: `-c mcp_servers.pitlane.command="pitlane-mcp"`. No global `~/.codex/config.toml` change |
 | agy (`cli-antigravity`) | headless runs use the wrapper below; interactive `agy` needs a `pitlane` entry in `~/.gemini/antigravity-cli/mcp_config.json` |
 
 ## Layout
